@@ -1,0 +1,35 @@
+<View>
+    <RectangleLabels name="bbox" toName="image" canRotate="false">
+      <Label value="Questão" background="#28a745"/>
+      <Label value="Equação" background="#fd7e14"/>
+      <Label value="Anonimizar" background="black"/>
+
+    </RectangleLabels>
+
+    <View style="display: flex; flex-direction: row; gap: 16px;">
+      <View style="flex: 1;">
+        <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+      </View>
+      <View style="flex: 1;">
+        <View style="margin-top: 15px; padding: 12px; background-color: #f1f5f9; border-radius: 6px; border-left: 4px solid #0284c7; color: #0f172a;">
+            <Header value="📝 Transcrição:" style="font-size: 14px; margin-bottom: 8px; color: #0369a1; font-weight: bold;"/>
+            <TextArea name="transcription" toName="image" perRegion="true" editable="true"
+    rows="2" maxSubmissions="1" whenTagName="bbox" whenLabelValue="Questão" placeholder="Digite o comando da questão..." />
+        </View>
+
+        <View style="margin-top: 12px; padding: 12px; background-color: #fff7ed; border-radius: 6px; border-left: 4px solid #ea580c; color: #0f172a;">
+            <Header value="🔍 Diagnóstico da Resposta:" style="font-size: 14px; margin-bottom: 8px; color: #c2410c; font-weight: bold;"/>
+            <Choices name="misclassification" toName="image" perRegion="true"
+    whenTagName="bbox" whenLabelValue="Equação" choice="multiple">
+                <Choice value="Certo"/>
+                <Choice value="Erro: Adição"/>
+                <Choice value="Erro: Subtração"/>
+                <Choice value="Erro: Divisão"/>
+                <Choice value="Erro: Multiplicação"/>
+                <Choice value="Erro: Contagem / Representação"/>
+                <Choice value="Outro / Inconclusivo"/>
+            </Choices>
+        </View>
+      </View>
+    </View>
+</View>

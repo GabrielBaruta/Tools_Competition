@@ -1,0 +1,64 @@
+<View>
+    <RectangleLabels name="bbox" toName="image" canRotate="false">
+      <Label value="Anonimizar" background="#000000"/>
+      <Label value="Questão" background="#28a745"/>
+      <Label value="Equação" background="#fd7e14"/>
+    </RectangleLabels>
+
+    <View style="display: flex; flex-direction: row; gap: 16px;">
+      
+      <View style="flex: 1;">
+        <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+      </View>
+      
+      <View style="flex: 1;">
+      
+        <!-- Aviso de Anonimização -->
+        <View style="margin-top: 15px; padding: 12px; border-radius: 6px; border-left: 4px solid #64748b;">
+            <Header value="🛡️ Privacidade e Anonimização:" style="font-size: 14px; margin-bottom: 5px; font-weight: bold;"/>
+            <Text name="aviso_anonimizar" value="ATENÇÃO: Utilize a etiqueta 'Anonimizar' (caixa preta) para circular e ocultar dados pessoais escritos na prova, como nome do aluno e escola."/>
+        </View>
+
+        <!-- Bloco da Questão com Informativo Embutido -->
+        <View style="margin-top: 12px; padding: 12px; border-radius: 6px; border-left: 4px solid #0284c7;">
+            <Header value="📝 Transcrição:" style="font-size: 14px; margin-bottom: 8px; color: #0284c7; font-weight: bold;"/>
+            
+            <View style="margin-bottom: 12px;">
+                <Text name="instrucoes_transcricao" value="📌 Padrão para Elementos Inesperados:&#10;Durante a transcrição, utilize as seguintes tags:&#10;• [R] = Rasura&#10;• [IN] = Ilegível&#10;• [?] = Dúvida no caractere"/>
+            </View>
+
+            <TextArea name="transcription" toName="image" perRegion="true" editable="true"
+    rows="2" maxSubmissions="1" whenTagName="bbox" whenLabelValue="Questão" placeholder="Digite o comando da questão..." />
+        </View>
+
+        <!-- Bloco da Equação -->
+        <View style="margin-top: 12px; padding: 12px; border-radius: 6px; border-left: 4px solid #ea580c;">
+            <Header value="🔍 Diagnóstico da Resposta:" style="font-size: 14px; margin-bottom: 8px; color: #ea580c; font-weight: bold;"/>
+            
+            <Choices name="misclassification" toName="image" perRegion="true"
+    whenTagName="bbox" whenLabelValue="Equação" choice="single">
+                <Choice value="Resposta Correta" hint="O aluno compreendeu o problema, estruturou a operação corretamente, realizou os cálculos sem erros e chegou ao resultado final correto, de acordo com o esperado."/>
+                <Choice value="Erro de soma" hint="Falha aritmética durante uma operação de adição."/>
+                <Choice value="Erro de subtração" hint="Falha aritmética durante uma operação de subtração."/>
+                <Choice value="Erro de multiplicação" hint="Falha aritmética durante uma operação de multiplicação."/>
+                <Choice value="Erro de divisão" hint="Falha aritmética durante uma operação de divisão."/>
+                <Choice value="Erro na montagem da operação" hint="O aluno escolheu a operação correta, mas a estruturou de forma equivocada (ex: desalinhamento de unidades/dezenas)."/>
+                <Choice value="Operação errada" hint="O aluno utilizou a lógica matemática incorreta para resolver o problema (ex: usou soma ao invés de multiplicação)."/>
+                <Choice value="Erro de interpretação" hint="O aluno não compreendeu o enunciado da questão ou os conceitos abordados, aplicando uma estratégia incompatível com o que foi solicitado."/>
+                <Choice value="Questão inválida" hint="A questão formulada na lista de atividades possui erro de enunciado, faltam dados ou não apresenta resposta possível."/>
+                <Choice value="Múltiplas respostas" hint="O aluno forneceu mais de uma resposta final para a mesma questão sem rasurar as incorretas, impossibilitando definir a resposta definitiva."/>
+                <Choice value="Resolução não visível" hint="A imagem está ilegível, cortada, ou a caligrafia do aluno impede a leitura e compreensão do cálculo e resultado."/>
+                <Choice value="Resposta parcial" hint="O aluno iniciou a resolução de forma correta, mas encerrou a questão antes de concluir todas as etapas pedidas pelo problema."/>
+                <Choice value="Resposta direta (não realizou a operação)" hint="O aluno colocou apenas o resultado (seja ele correto ou incorreto), sem apresentar o raciocínio, estrutura ou cálculo que justifique o valor."/>
+                <Choice value="Cálculo incompleto" hint="O cálculo foi abandonado no meio de uma operação matemática básica (ex: deixou a conta de divisão na metade sem chegar ao resto final)."/>
+            </Choices>
+
+            <!-- Observação Pedagógica -->
+            <Header value="💡 Observação Pedagógica:" style="font-size: 14px; margin-top: 16px; margin-bottom: 8px; color: #ea580c; font-weight: bold;"/>
+            <TextArea name="obs_pedagogica" toName="image" perRegion="true" editable="true"
+    rows="2" maxSubmissions="1" whenTagName="bbox" whenLabelValue="Equação" placeholder="Adicione observações ou correções textuais livres..." />
+        </View>
+        
+      </View>
+    </View>
+</View>
